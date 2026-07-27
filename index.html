@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jadwal Kuliah Ari 🌷</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background:linear-gradient(135deg,#fff5fb,#eef8ff 50%,#fff9e8);
+    color:#24324a; min-height:100vh; padding:24px;
+  }
+  .app{max-width:1100px;margin:auto}
+  header{
+    background:#ffffffee;border:3px solid #24324a;border-radius:28px;
+    padding:24px;box-shadow:8px 8px 0 #24324a;margin-bottom:22px;
+  }
+  h1{font-size:clamp(34px,6vw,58px);color:#24324a}
+  .subtitle{margin-top:10px;font-size:20px;font-weight:800;color:#52627b}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  button{
+    border:2px solid #24324a;background:#fff;border-radius:16px;padding:10px 15px;
+    font-weight:800;color:#24324a;cursor:pointer;transition:.2s;
+  }
+  button:hover,button.active{background:#ffd6e9;transform:translateY(-2px)}
+  .today{
+    background:#24324a;color:#fff;padding:14px 18px;border-radius:18px;
+    margin-bottom:20px;font-weight:800;display:block;line-height:1.6
+  }
+  .schedule{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;align-items:start}
+  .day{
+    background:#ffffffd9;border:2px solid #24324a;border-radius:22px;overflow:hidden;
+    min-height:300px;box-shadow:4px 4px 0 #24324a;
+  }
+  .day-title{padding:18px 12px 10px;text-align:center;font-size:25px;font-weight:900;background:#ccecff}
+  .day:nth-child(2n) .day-title{background:#ffd6e9}
+  .day:nth-child(3n) .day-title{background:#fff0b8}
+  .sweet-message{padding:0 12px 14px;text-align:center;font-size:17px;line-height:1.35;font-weight:900;color:#8b315c}
+  .day.today-col{outline:4px solid #ff77ae;outline-offset:3px}
+  .empty{padding:30px 12px;text-align:center;color:#7b8799;font-weight:700;font-size:18px}
+  .class{
+    margin:12px;padding:14px;border-radius:18px;border:2px solid #24324a;
+    background:#fff;box-shadow:3px 3px 0 #24324a;
+  }
+  .time{font-size:19px;font-weight:900;color:#d23b75}
+  .subject{font-size:23px;font-weight:900;margin:10px 0;line-height:1.25}
+  .room{display:inline-block;background:#e7f7ff;border:1px solid #24324a;border-radius:10px;padding:5px 8px;font-weight:900;font-size:17px}
+  .legend{margin-top:22px;background:#fff;border:2px solid #24324a;border-radius:20px;padding:18px;font-weight:800;font-size:18px;line-height:1.5}
+  .hidden{display:none}
+  @media(max-width:850px){.schedule{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){body{padding:12px}.schedule{grid-template-columns:1fr}.day{min-height:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <h1>Jadwal kuliah ayang yang paling imut, lucu, dan menggemaskan 💗</h1>
+  <div class="subtitle">Semester 2025-3</div>
+  <div class="controls">
+    <button class="active" onclick="filterDay('all',this)">🌈 Semua Hari</button>
+    <button onclick="filterDay('Senin',this)">🌸 Senin</button>
+    <button onclick="filterDay('Selasa',this)">🌼 Selasa</button>
+    <button onclick="filterDay('Rabu',this)">🌿 Rabu</button>
+    <button onclick="filterDay('Kamis',this)">🌻 Kamis</button>
+    <button onclick="filterDay('Jumat',this)">🩷 Jumat</button>
+  </div>
+</header>
+
+<div class="today" id="todayBox">📅 Memuat hari ini...</div>
+
+<main class="schedule" id="schedule">
+  <section class="day" data-day="Senin">
+    <div class="day-title">🌸 SENIN</div><div class="sweet-message">💗 Semangat ya ayang, kamu cantik banget hari ini!</div>
+    <div class="class">
+      <div class="time">11:00 – 12:40</div>
+      <div class="subject">📐 Kalkulus</div>
+      <span class="room">🚪 Ruang 2506</span>
+    </div>
+  </section>
+
+  <section class="day" data-day="Selasa">
+    <div class="day-title">🌼 SELASA</div><div class="sweet-message">🌷 Jangan lupa senyum, karena senyummu favoritku!</div>
+    <div class="class">
+      <div class="time">11:00 – 12:40</div>
+      <div class="subject">📐 Kalkulus</div>
+      <span class="room">🚪 Ruang 2506</span>
+    </div>
+  </section>
+
+  <section class="day" data-day="Rabu">
+    <div class="day-title">🌿 RABU</div><div class="sweet-message">✨ Tengah minggu nih, tetap semangat ya sayangku!</div>
+    <div class="class">
+      <div class="time">11:00 – 12:40</div>
+      <div class="subject">📐 Kalkulus</div>
+      <span class="room">🚪 Ruang 2506</span>
+    </div>
+  </section>
+
+  <section class="day" data-day="Kamis">
+    <div class="day-title">🌻 KAMIS</div><div class="sweet-message">🥰 Belajar yang rajin, biar makin pintar dan makin aku sayang!</div>
+    <div class="class">
+      <div class="time">11:00 – 12:40</div>
+      <div class="subject">🇮🇩 Pancasila</div>
+      <span class="room">🚪 Ruang 2502</span>
+    </div>
+    <div class="class">
+      <div class="time">14:00 – 15:40</div>
+      <div class="subject">🏛️ Kewarganegaraan</div>
+      <span class="room">🚪 Ruang 2203</span>
+    </div>
+  </section>
+
+  <section class="day" data-day="Jumat">
+    <div class="day-title">🩷 JUMAT</div><div class="sweet-message">💞 Jumat ceria! Semoga harimu semanis dan seimut kamu!</div>
+    <div class="class">
+      <div class="time">08:00 – 09:40</div>
+      <div class="subject">🇮🇩 Pancasila</div>
+      <span class="room">🚪 Ruang 2203</span>
+    </div>
+    <div class="class">
+      <div class="time">09:50 – 11:30</div>
+      <div class="subject">🏛️ Kewarganegaraan</div>
+      <span class="room">🚪 Ruang 2203</span>
+    </div>
+    <div class="class">
+      <div class="time">13:30 – 15:10</div>
+      <div class="subject">📐 Kalkulus</div>
+      <span class="room">🚪 Ruang 2506</span>
+    </div>
+  </section>
+</main>
+
+<div class="legend">
+  💌 <b>Nasehat dari cowokmu ini:</b><br>
+  Jaga diri baik-baik ya, ayangku. Jangan lupa makan, jangan terlalu capek,
+  dan istirahat yang cukup. Kamu boleh sibuk mengejar cita-cita dan belajar
+  sekeras apa pun, tapi jangan lupa menjaga dirimu sendiri. Kamu itu sangat
+  berharga bagiku, jadi tolong selalu sayangi dirimu juga, ya. Aku mungkin
+  nggak selalu bisa ada di sampingmu, tapi aku selalu ingin kamu sehat,
+  bahagia, dan baik-baik saja. 🥺💗🌷
+</div>
+</div>
+
+<script>
+const days=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const today=days[new Date().getDay()];
+const sweetDailyMessages = {
+  'Minggu': '💗 Hari santai ya, ayang. Istirahat yang cukup dan manjakan dirimu, karena kamu sangat berharga bagiku.',
+  'Senin': '🌸 Semangat memulai minggu, ayangku! Kamu pasti bisa melewati hari ini dengan senyum manismu.',
+  'Selasa': '🌷 Tetap semangat ya, sayang! Jangan lupa makan dan jaga kesehatan, karena aku ingin kamu selalu baik-baik saja.',
+  'Rabu': '✨ Sudah setengah minggu! Sedikit lagi, ayang. Kamu hebat dan aku selalu mendukungmu dari sini.',
+  'Kamis': '🥰 Semangat kuliahnya, ayang manisku! Jangan terlalu capek ya, kamu itu lebih berharga daripada tugas apa pun.',
+  'Jumat': '💞 Jumat ceria untuk ayang paling imut! Semoga semua urusanmu hari ini berjalan lancar dan hatimu selalu bahagia.',
+  'Sabtu': '🌼 Selamat beristirahat, ayang! Isi kembali energimu dan jangan lupa tersenyum, karena senyummu selalu aku suka.'
+};
+document.getElementById('todayBox').innerHTML =
+  `📅 Hari ini: <b>${today}</b><br><span style="font-size:18px">${sweetDailyMessages[today]}</span>`;
+
+document.querySelectorAll('.day').forEach(el=>{
+  if(el.dataset.day===today) el.classList.add('today-col');
+});
+
+function filterDay(day,btn){
+  document.querySelectorAll('.controls button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.day').forEach(el=>{
+    el.classList.toggle('hidden',day!=='all' && el.dataset.day!==day);
+  });
+}
+</script>
+</body>
+</html>
